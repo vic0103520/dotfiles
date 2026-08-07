@@ -40,6 +40,21 @@ in
     };
   };
 
+  programs.git = {
+    enable = true;
+    signing = {
+      key = "${config.home.homeDirectory}/.ssh/id_ed25519.pub";
+      format = "ssh";
+    };
+    settings = {
+      user = {
+        name = "Vic Shih";
+        email = "vic.zy.shih@gmail.com";
+      };
+      commit.gpgSign = true;
+    };
+  };
+
   programs.starship = {
     enable = true;
     settings = {
