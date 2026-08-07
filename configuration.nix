@@ -11,6 +11,12 @@
   users.users.${user} = {
     home = "/Users/${user}";
   };
+  programs.zsh = {
+    enable = true;
+    loginShellInit = ''
+      eval "$(/usr/libexec/path_helper -s)"
+    '';
+  };
   system.stateVersion = 6;
   system.defaults = {
     NSGlobalDomain = {
@@ -35,11 +41,15 @@
     onActivation.autoUpdate = true;
     onActivation.extraFlags = [ "--force" ];
     brews = [
+      "gh"
       "herdr"
     ];
     casks = [
       "wezterm"
       "claude-code"
+      "adobe-digital-editions"
+      "codex"
+      "calibre"
     ];
   };
 }
